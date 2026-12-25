@@ -22,9 +22,9 @@ export interface FeedbackEntry {
 
 async function readAllRaw(): Promise<FeedbackEntry[]> {
   const items: FeedbackEntry[] = [];
-  for (const file of [FILE(), SEED_FILE()]) {
+  for (const isSeed of [false, true]) {
     try {
-      const raw = await readFile(file, "utf8");
+      const raw = isSeed ? await readFile(SEED_FILE(), "utf8") : await readFile(FILE(), "utf8");
       for (const line of raw.trim().split("\n").filter(Boolean)) {
         try {
           items.push(JSON.parse(line) as FeedbackEntry);

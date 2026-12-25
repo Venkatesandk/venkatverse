@@ -11,6 +11,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: { "/api/resume/verify-otp": ["./private/resumes/*.pdf"] },
   images: {
     formats: ["image/avif", "image/webp"],
   },

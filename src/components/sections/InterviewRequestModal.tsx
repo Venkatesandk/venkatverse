@@ -63,6 +63,7 @@ export function InterviewRequestModal() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === "loading") return;
     setStatus("loading");
     setErrorMsg("");
 
@@ -136,7 +137,7 @@ export function InterviewRequestModal() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-lg p-1.5 hover:bg-surface-2"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-surface-2"
                 aria-label="Close interview request dialog"
               >
                 <X size={18} />
@@ -302,7 +303,7 @@ export function InterviewRequestModal() {
                     href={developer.social.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-emerald-600 hover:underline"
+                    className="font-semibold text-[#25d366] hover:underline"
                   >
                     WhatsApp
                   </a>

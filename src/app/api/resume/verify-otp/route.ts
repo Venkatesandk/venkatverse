@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+const files = ["Venkatesan-D-PHP-Backend.pdf", "Venkatesan-D-Technical-Leadership.pdf", "Venkatesan-D-Applied-AI.pdf"];
 import { NextResponse } from "next/server";
 import { otpKey, verifyOtp } from "@/lib/otp-store";
 import { logResumeLead } from "@/lib/resume-leads";
@@ -47,6 +50,9 @@ export async function POST(request: Request) {
       );
     }
 
+    const index = body.variant === 1 || body.variant === 2 ? body.variant : 0;
+    const filename = files[index];
+    const pdf = await readFile(path.join(process.cwd(), "private", "resumes", filename));
     const finalName = entry.name || cleanName || "Visitor";
     const meta = parseVisitorMeta(request, bodyMeta ?? entry.meta);
 
@@ -67,11 +73,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      downloadUrl: "/resume.pdf",
+      filename,
+      pdf: pdf.toString("base64"),
       downloadNumber: lead.downloadNumber,
       whatsappUrl: lead.whatsappUrl,
       greeting: `Thanks ${finalName.split(" ")[0]}! Your resume download has started.`,
-    });
+    }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (err) {
     console.error("[verify-otp]", err);
     return NextResponse.json({ error: "Verification failed. Please try again." }, { status: 500 });

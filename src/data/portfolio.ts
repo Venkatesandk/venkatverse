@@ -332,7 +332,7 @@ export const experiences: Experience[] = [
       "Lead architecture, development, and production deployment of enterprise ERP platforms serving 5,000+ institutional users. Own engineering standards, team delivery, LMS integration, and private AI workflows.",
     responsibilities: [
       "Define modular MVC + Service architecture for a 20+ module Educational ERP; established coding standards adopted across the team.",
-      "Lead sprint planning, code reviews, and production releases for a 3-developer engineering team.",
+      "Lead sprint planning, code reviews, and production releases for a five-developer engineering team.",
       "Designed LMS–ERP REST synchronization — course catalogs, batch enrollments, content hooks, and progress tracking.",
       "Built Admission AI assistants on private Ollama / vLLM servers for enquiry chat, eligibility guidance, and document Q&A with campus data kept on-prem.",
       "Integrated Gemini AI APIs for automated question paper generation — reducing faculty preparation effort by ~40% (estimated).",

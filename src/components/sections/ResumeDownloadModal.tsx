@@ -146,6 +146,7 @@ function OtpBoxes({
 }
 
 export function ResumeDownloadModal() {
+  const [variant, setVariant] = useState(0);
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>("form");
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
@@ -161,7 +162,9 @@ export function ResumeDownloadModal() {
   const [visitorMeta, setVisitorMeta] = useState<DeviceMeta | null>(null);
 
   useEffect(() => {
-    const handler = () => {
+    const handler = (event: Event) => {
+      const value = (event as CustomEvent).detail;
+      setVariant(value === 1 || value === 2 ? value : 0);
       setOpen(true);
       setStep("form");
       setForm({ name: "", email: "", phone: "" });
@@ -247,7 +250,7 @@ export function ResumeDownloadModal() {
       const res = await fetch("/api/resume/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, otp, meta }),
+        body: JSON.stringify({ ...form, otp, meta, variant }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Invalid OTP");
@@ -258,8 +261,11 @@ export function ResumeDownloadModal() {
       window.dispatchEvent(new CustomEvent("resume-downloaded"));
 
       const link = document.createElement("a");
-      link.href = data.downloadUrl ?? developer.resumeUrl;
-      link.download = "Venkatesan-D-Resume.pdf";
+      const bytes = Uint8Array.from(atob(data.pdf), c => c.charCodeAt(0));
+      const fileUrl = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      link.href = fileUrl;
+      window.setTimeout(() => URL.revokeObjectURL(fileUrl), 60000);
+      link.download = data.filename;
       document.body.appendChild(link);
       link.click();
       link.remove();

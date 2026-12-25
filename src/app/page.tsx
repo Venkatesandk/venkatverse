@@ -1,5 +1,5 @@
-import { HomePage } from "@/components/HomePage";
+import { Portfolio } from "@/components/v6/Portfolio";
 
 export default function Page() {
-  return <HomePage />;
+  return <Portfolio />;
 }
